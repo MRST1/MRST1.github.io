@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#272727"><title>AMaML — Adaptive Multi-Agent Motion Learning</title>
+<script>
+    // Use the portfolio's saved light/dark preference when on the same origin.
+    // Standalone GitHub Pages demos default to the portfolio's charcoal theme.
+    (() => {
+      let light = false;
+      try { light = localStorage.getItem('portfolio-theme') === 'light'; } catch (_) {}
+      document.documentElement.dataset.theme = light ? 'light' : 'dark';
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.content = light ? '#efefed' : '#272727';
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+  <nav class="portfolio-return" aria-label="Return to portfolio"><a href="../../index.html">← Back to portfolio</a></nav>
+  <header class="masthead"><div><p class="eyebrow">ROBOTICS / SWARM SIMULATION</p><h1>AMaML <span>Swarm Lab</span></h1></div><div class="subhead"><span id="modeLabel">Recorded flight simulation</span><span id="scenarioLabel">—</span></div></header>
+  <main class="workspace">
+    <section class="arena-panel" aria-label="Swarm flight replay">
+      <div class="arena-bar"><span>TRAFFIC ARENA</span><span id="simTime">t = 0.0 s</span></div>
+      <canvas id="arena" aria-label="Top-down trajectories of simulated drones"></canvas>
+      <div class="arena-bottom"><span id="hoverInfo">Hover a drone to inspect its flight</span><span id="generation">GEN 0</span></div>
+    </section>
+    <aside class="sidebar"><div class="side-title"><div><span class="eyebrow">FAMILY POLICIES</span><h2>Angle decisions</h2></div><span class="hint">Hover or tap for scenarios</span></div><div id="familyCards" class="family-cards"></div>
+      <p class="side-note">Sector diagrams show deterministic family means. Ringed aircraft are visiting traveler-policy squads; outlined trial drones test borrowed choices. A traveler learns from its own flights and receives a small host-guided nudge between generations.</p>
+    </aside>
+  </main>
+  <footer class="toolbar"><div class="button-set"><button id="play" aria-label="Play or pause">▶ Play</button><button id="restart">↺ Reset</button></div><div class="scrub-box"><input type="range" min="0" max="100" value="0" id="scrub" aria-label="Simulation timeline"><div id="scrubLabel">0 / 0 s</div></div><label class="speed-label">Speed <select id="speed"><option value="0.5">0.5×</option><option value="1">1×</option><option value="2">2×</option><option value="4" selected>4×</option><option value="8">8×</option></select></label><label class="toggle"><input type="checkbox" id="trails" checked> Trails</label><label class="toggle"><input type="checkbox" id="loop" checked> Loop replay</label><label class="toggle"><input type="checkbox" id="destinations"> Goals</label><label class="toggle"><input type="checkbox" id="bursts"> Collision bursts</label><div class="counter"><span>COLLISIONS</span><strong id="collisions">0</strong></div></footer>
+  <div class="footnote"><span id="methodNote">Recorded Python simulation • Replayed in-browser • No online learning during playback</span></div>
+</div>
+<script src="data/demo-data.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>

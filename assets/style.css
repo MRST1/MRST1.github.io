@@ -46,7 +46,7 @@ html.tile-open{overflow:hidden}
 /* V3: independent center axis for header, rounded image frames. */
 .site-header{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);column-gap:24px}
 .site-header .brand{justify-self:start}.site-header .nav{justify-self:center;white-space:nowrap}.site-header .theme-toggle{justify-self:end}
-.tile-art,.resource-tile img{border-radius:clamp(12px,2vw,24px);background:var(--bg);overflow:hidden;object-fit:contain}
+.tile-art,.resource-tile img{border-radius:var(--radius);background:var(--bg);overflow:hidden;object-fit:contain}
 .tile-art{height:0;flex:1 1 0;min-height:0}
 .expanded-art{border-radius:inherit;padding:0}
 @media(max-width:760px){.site-header{grid-template-columns:1fr auto;row-gap:13px;column-gap:12px}.site-header .brand{grid-area:1/1}.site-header .theme-toggle{grid-area:1/2;order:0}.site-header .nav{grid-area:2/1/3/3;justify-self:stretch;justify-content:center;border-top:1px solid var(--line);padding-top:11px;gap:clamp(16px,5vw,30px);order:0}}
@@ -67,3 +67,65 @@ html.tile-open{overflow:hidden}
 .presentation-note{font-size:13px;color:var(--muted);margin:14px 0 0}
 .presentation-tile:focus-visible{outline-offset:5px}
 @media(max-width:520px){.presentation-intro{margin:-12px auto 28px}.presentation-tile .tile-title{font-size:23px}.presentation-dialog .expanded-links{grid-template-columns:1fr}}
+
+/* V4: mobile inner image corners match the tile corners precisely. */
+@media(max-width:520px){.tile-art,.resource-tile img{border-radius:43px}}
+
+/* V6 · Swarm expands into two peer project tiles, not one combined link set. */
+.expanded-tile--split{width:min(1000px,calc(100% - 32px))}
+.expanded-tile--split .expanded-media,.expanded-tile--split .expanded-tags,.expanded-tile--split .expanded-links{display:none}
+.expanded-tile--split .expanded-description{max-width:770px;margin:6px 0 23px}
+.expanded-subprojects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.expanded-subprojects[hidden]{display:none}
+.swarm-subtile{display:flex;flex-direction:column;min-width:0;min-height:345px;background:var(--bg);border:1px solid var(--line);border-radius:clamp(20px,2.8vw,32px);padding:clamp(20px,2.7vw,30px)}
+.swarm-subtile-category{font-size:11px;text-transform:uppercase;color:var(--accent);letter-spacing:.075em;font-weight:650;line-height:1.45;margin:0 0 10px}
+.swarm-subtile-heading{font-size:clamp(25px,3vw,33px);letter-spacing:-.035em;line-height:1.12;margin:0 0 14px;font-weight:650}
+.swarm-subtile-description{font-size:14px;line-height:1.6;color:var(--muted);margin:0 0 18px}
+.swarm-subtile-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;margin-bottom:19px}
+.swarm-subtile-tags span{font-size:11px;border:1px solid var(--line);border-radius:99px;padding:5px 8px;color:var(--muted)}
+.swarm-subtile-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.swarm-subtile-links .expanded-link{font-size:14px;padding:12px 11px;min-width:0}
+.swarm-subtile-links .expanded-link:first-child:not(.is-placeholder){background:var(--accent);color:var(--tile)}
+.expanded-tile--split .expanded-note{margin-top:15px}
+@media(max-width:680px){.expanded-subprojects{grid-template-columns:1fr}.swarm-subtile{min-height:0}.swarm-subtile-links{grid-template-columns:repeat(2,minmax(0,1fr))}.expanded-tile--split .expanded-inner{padding:clamp(20px,4vw,30px)}}
+@media(max-width:380px){.swarm-subtile-links{grid-template-columns:1fr}}
+
+/* V9 · Three direct article buttons on the Guides tile. */
+.expanded-tile--guides{width:min(820px,calc(100% - 32px))}
+.expanded-tile--guides .expanded-links{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:22px}
+/* Match the Guides media-to-buttons spacing on the Demos tile. */
+.expanded-tile--demos .expanded-links{margin-top:22px}
+.expanded-tile--guides .expanded-link{font-size:14px;padding:13px 12px;min-width:0}
+@media(max-width:650px){.expanded-tile--guides .expanded-links{grid-template-columns:1fr}}
+
+
+/* V12: real project photos, original Testudrone vector, and verified image credit. */
+.project-tile .tile-art--photo{object-fit:cover;object-position:center}
+.tile-image-credit{display:block;width:100%;color:var(--muted);font-size:clamp(9px,.72vw,11px);text-align:center;line-height:1.35;margin:6px 0 -4px;z-index:1}
+.expanded-image-credit,.detail-image-credit{color:var(--muted);font-size:11px;line-height:1.4;text-align:center;margin:0 12px 12px}
+.expanded-image-credit[hidden]{display:none}
+.expanded-image-credit a,.detail-image-credit a{text-decoration:underline;text-underline-offset:2px}
+.expanded-image-credit a:hover,.detail-image-credit a:hover{color:var(--accent)}
+.detail-hero{gap:10px}.detail-image-credit{margin:0 0 4px}
+
+/* Embedded project recordings, aligned with the portfolio card palette. */
+.project-demo-video{background:var(--tile);padding:clamp(18px,4vw,35px);border-radius:32px;margin:0 0 24px;scroll-margin-top:30px}
+.project-demo-heading{font-size:clamp(22px,2.6vw,28px);letter-spacing:-.03em;line-height:1.2;margin:0 0 9px}
+.project-demo-description{font-size:15px;line-height:1.6;color:var(--muted);margin:0 0 20px;max-width:760px}
+.project-demo-player{display:block;width:100%;height:auto;aspect-ratio:auto;max-height:none;object-fit:contain;border-radius:18px}
+.project-demo-fallback{display:inline-flex;font-size:13px;color:var(--accent);margin-top:13px;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:520px){.project-demo-video{border-radius:24px;padding:16px}.project-demo-player{border-radius:12px}}
+
+/* V20: single-panel video pages. Keep navigation, remove secondary detail tiles. */
+.project-demo-video--solo{max-width:940px;margin:0 auto 48px;padding:clamp(18px,3.6vw,38px)}
+.project-demo-video--solo h1{font-size:clamp(26px,3.6vw,43px);letter-spacing:-.045em;line-height:1.16;margin:0 0 14px}
+.project-demo-video--solo #video-description{font-size:clamp(15px,1.5vw,18px);line-height:1.7;color:var(--muted);max-width:850px;margin:0 0 24px}
+.project-demo-video--solo .project-demo-player{max-width:100%;aspect-ratio:auto;height:auto;margin:0 auto}
+body[data-key="burt"] .project-demo-video--solo .project-demo-player{max-width:min(100%,600px)}
+@media(max-width:520px){.project-demo-video--solo{padding:18px;margin-bottom:34px}.project-demo-video--solo #video-description{margin-bottom:16px}}
+
+/* V23: concise projects introduction and optional resource-tile descriptions. */
+#projects .section-title{margin-bottom:13px}
+.projects-intro{max-width:740px;margin:0 auto 39px;text-align:center;font-size:clamp(15px,1.6vw,18px);line-height:1.65;color:var(--muted)}
+.expanded-description[hidden]{display:none}
+@media(max-width:520px){.projects-intro{margin-bottom:30px;padding:0 8px}}

@@ -1,0 +1,4 @@
+# The visual editing tool runs locally and should not ship with the public website.
+/editor/
+# Local development files
+.DS_Store

@@ -10,27 +10,76 @@
   const tags=dialog.querySelector('.expanded-tags');
   const links=dialog.querySelector('.expanded-links');
   const note=dialog.querySelector('.expanded-note');
+  const media=dialog.querySelector('.expanded-media');
+  const subprojectGrid=dialog.querySelector('.expanded-subprojects');
   const closeButton=dialog.querySelector('.expanded-close');
   let origin=null, motion=null, closing=false;
   function transformFrom(tile){
     const a=tile.getBoundingClientRect(),b=dialog.getBoundingClientRect();
     return `translate(${a.left+a.width/2-b.left-b.width/2}px,${a.top+a.height/2-b.top-b.height/2}px) scale(${a.width/b.width},${a.height/b.height})`;
   }
+  // Return a working destination or the pre-existing, clearly marked placeholder page.
+  function makeLink(item, tileId, subprojectId=null){
+    const a=document.createElement('a');a.className='expanded-link';
+    const query=`tile=${encodeURIComponent(tileId)}&link=${encodeURIComponent(item.label)}` +
+      (subprojectId ? `&subproject=${encodeURIComponent(subprojectId)}` : '');
+    a.href=item.placeholder||!item.url ? window.portfolioSiteUrl(`placeholder.html?${query}`) : window.portfolioSiteUrl(item.url);
+    if((/^https?:\/\//i.test(item.url||'') || /\.pdf(?:[?#]|$)/i.test(item.url||''))&&!item.placeholder){a.target='_blank';a.rel='noopener noreferrer';}
+    const label=document.createElement('span');label.textContent=item.label;a.append(label);
+    const arrow=document.createElement('span');arrow.className='expanded-link-arrow';arrow.setAttribute('aria-hidden','true');arrow.textContent='↗';a.append(arrow);
+    if(item.placeholder||!item.url){a.classList.add('is-placeholder');a.title='Destination not configured yet — edit it in Portfolio Studio';}
+    return a;
+  }
+  function buildSubprojects(id,projects){
+    subprojectGrid.replaceChildren(...projects.map((project,index)=>{
+      const card=document.createElement('article');card.className='swarm-subtile';
+      const eyebrow=document.createElement('p');eyebrow.className='swarm-subtile-category';eyebrow.textContent=project.category||'';
+      const heading=document.createElement('h3');heading.className='swarm-subtile-heading';heading.textContent=project.title;
+      const paragraph=document.createElement('p');paragraph.className='swarm-subtile-description';paragraph.textContent=project.description||'';
+      const tags=document.createElement('div');tags.className='swarm-subtile-tags';
+      tags.replaceChildren(...(project.tags||[]).map(value=>{const span=document.createElement('span');span.textContent=value;return span;}));
+      const buttons=document.createElement('div');buttons.className='swarm-subtile-links';
+      buttons.replaceChildren(...(project.links||[]).map(link=>makeLink(link,id,project.id||String(index))));
+      card.append(eyebrow,heading,paragraph,tags,buttons);
+      return card;
+    }));
+  }
   function open(tile,id){
     const entry=data[id];if(!entry||dialog.open)return;
     origin=tile;closing=false;
-    title.textContent=entry.title;category.textContent=entry.category;art.src=entry.image;art.alt='';description.textContent=entry.description;
-    tags.replaceChildren(...entry.tags.map(t=>{const span=document.createElement('span');span.textContent=t;return span}));tags.hidden=!entry.tags.length;
-    links.replaceChildren(...entry.links.map(item=>{
-      const a=document.createElement('a');a.className='expanded-link';
-      a.href=item.placeholder||!item.url?`placeholder.html?tile=${encodeURIComponent(id)}&link=${encodeURIComponent(item.label)}`:item.url;
-      if(/^https?:\/\//i.test(a.href)&&!item.placeholder&&/^https?:\/\//i.test(item.url||'')){a.target='_blank';a.rel='noopener noreferrer'}
-      const label=document.createElement('span');label.textContent=item.label;a.append(label);
-      const arrow=document.createElement('span');arrow.className='expanded-link-arrow';arrow.setAttribute('aria-hidden','true');arrow.textContent='↗';a.append(arrow);
-      if(item.placeholder||!item.url){a.classList.add('is-placeholder');a.title='Placeholder destination — add your real link in tile-content.js'}
-      return a;
-    }));
-    note.hidden=!entry.links.some(l=>l.placeholder||!l.url);
+    const split=Array.isArray(entry.subprojects)&&entry.subprojects.length>0;
+    dialog.classList.toggle('expanded-tile--split',split);
+    dialog.classList.toggle('expanded-tile--guides',id==='guides');
+    dialog.classList.toggle('expanded-tile--demos',id==='demos');
+    title.textContent=entry.title;category.textContent=entry.category;
+    const hasDescription=Boolean((entry.description||'').trim());
+    description.textContent=entry.description||'';
+    description.hidden=!hasDescription;
+    if(hasDescription)dialog.setAttribute('aria-describedby','expanded-description');
+    else dialog.removeAttribute('aria-describedby');
+    media.hidden=split;
+    tags.hidden=split;
+    links.hidden=split;
+    subprojectGrid.hidden=!split;
+    if(split){
+      buildSubprojects(id,entry.subprojects);
+      note.hidden=!entry.subprojects.some(sub=>(sub.links||[]).some(link=>link.placeholder||!link.url));
+    }else{
+      subprojectGrid.replaceChildren();
+      art.src=window.portfolioSiteUrl(entry.expandedImage||entry.image);art.alt=entry.imageAlt||'';
+      let credit=media.querySelector('.expanded-image-credit');
+      if(!credit){credit=document.createElement('p');credit.className='expanded-image-credit';media.append(credit);}
+      credit.replaceChildren();credit.hidden=!entry.imageCredit;
+      if(entry.imageCredit){
+        const label=document.createElement(entry.imageCreditUrl?'a':'span');label.textContent=entry.imageCredit;
+        if(entry.imageCreditUrl){label.href=entry.imageCreditUrl;label.target='_blank';label.rel='noopener noreferrer';}
+        credit.append(label);
+      }
+      tags.replaceChildren(...(entry.tags||[]).map(t=>{const span=document.createElement('span');span.textContent=t;return span}));
+      tags.hidden=!(entry.tags||[]).length;
+      links.replaceChildren(...(entry.links||[]).map(item=>makeLink(item,id)));
+      note.hidden=!(entry.links||[]).some(l=>l.placeholder||!l.url);
+    }
     document.documentElement.classList.add('tile-open');tile.setAttribute('aria-expanded','true');dialog.showModal();dialog.scrollTop=0;closeButton.focus({preventScroll:true});
     if(!reduce.matches&&dialog.animate){motion=dialog.animate([{transform:transformFrom(tile),opacity:.55},{transform:'none',opacity:1}],{duration:300,easing:'cubic-bezier(.2,.75,.2,1)'});}
   }

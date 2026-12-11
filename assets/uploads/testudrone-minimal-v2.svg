@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 820" role="img" aria-label="Minimalist top-down diagram of Testudrone, with separate front and rear bodies, two side origami actuators, front gripper, front corner legs, an inward-facing sensor, and a single centered rear wheel recessed into the rear chassis">
+  <defs>
+    <style>
+      .frame { fill:#737f76; stroke:#b3bcb0; stroke-width:5.5; stroke-linejoin:round; }
+      .inner { fill:#38413d; stroke:#99a69b; stroke-width:4; stroke-linejoin:round; }
+      .edge { fill:none; stroke:#b3bcb0; stroke-width:5; stroke-linecap:round; stroke-linejoin:round; }
+      .muted { fill:#59665d; stroke:#b3bcb0; stroke-width:4; stroke-linejoin:round; }
+      .gold { fill:#dfbb80; stroke:#dfbb80; stroke-width:4; stroke-linecap:round; stroke-linejoin:round; }
+      .goldline { fill:none; stroke:#dfbb80; stroke-width:7; stroke-linecap:round; stroke-linejoin:round; }
+    </style>
+    <g id="accordion">
+      <rect x="0" y="0" width="68" height="112" rx="7" fill="#bb8d67" stroke="#e6bb86" stroke-width="3.5"/>
+      <path d="M8 8 L59 18 L8 29 L59 41 L8 53 L59 65 L8 77 L59 89 L8 102" fill="none" stroke="#f3d7ac" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M8 8 V102 M59 18 V102" fill="none" stroke="#9c7054" stroke-width="2" opacity=".55"/>
+    </g>
+  </defs>
+
+  <g fill="none" stroke="#56635a" stroke-width="3" opacity=".28" stroke-linecap="round">
+    <path d="M0 741 C149 681 263 726 393 766 S654 795 804 753 S1084 706 1280 751"/>
+    <path d="M0 777 C160 714 262 765 384 799 S660 837 816 790 S1110 752 1280 787"/>
+  </g>
+
+  <!-- FRONT BODY: discrete upper section, not connected to the rear by chassis. -->
+  <path class="frame" d="M405 174 H875 L912 205 V360 H368 V205 Z"/>
+  <path d="M405 174 H875 L912 205 H368 Z" fill="#879387" opacity=".55"/>
+  <path class="edge" d="M388 234 H892" opacity=".35"/>
+
+  <!-- Two snap-in PLA legs at the FRONT corners, one on either side. -->
+  <g>
+    <rect x="323" y="207" width="47" height="85" rx="9" class="muted"/>
+    <rect x="312" y="206" width="65" height="19" rx="7" fill="#aab8a9"/>
+    <rect x="910" y="207" width="47" height="85" rx="9" class="muted"/>
+    <rect x="902" y="206" width="65" height="19" rx="7" fill="#aab8a9"/>
+    <path d="M347 228 V273 M934 228 V273" stroke="#b6c4b4" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Flat taped-on jaws project forward (toward the TOP of the diagram). -->
+  <path class="gold" d="M465 79 Q465 72 473 72 H491 V275 H465 Z"/>
+  <path class="gold" d="M789 72 H807 Q815 72 815 79 V275 H789 Z"/>
+  <path d="M473 93 V237 M807 93 V237" fill="none" stroke="#f2d29d" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+
+  <!-- Front gripper slit and its third horizontal origami muscle. -->
+  <path class="inner" d="M508 247 H772 V314 H508 Z"/>
+  <rect x="519" y="259" width="242" height="43" rx="6" fill="#b78863" stroke="#e6bb86" stroke-width="3"/>
+  <path d="M527 279 L548 265 L569 296 L590 265 L611 296 L632 265 L653 296 L674 265 L695 296 L716 265 L737 296 L753 279" fill="none" stroke="#f4d7a9" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M510 320 H770" fill="none" stroke="#b3bcb0" stroke-width="3" opacity=".75"/>
+
+  <!-- Two and ONLY two side origami actuators span the open middle gap. -->
+  <g>
+    <path d="M432 360 V380 M848 360 V380" fill="none" stroke="#b3bcb0" stroke-width="6"/>
+    <g transform="translate(398 374)"><use href="#accordion"/></g>
+    <g transform="translate(814 374)"><use href="#accordion"/></g>
+    <path d="M432 486 V507 M848 486 V507" fill="none" stroke="#b3bcb0" stroke-width="6"/>
+  </g>
+
+  <!-- HIND BODY: an independent second PLA shell. -->
+  <path class="frame" d="M404 495 H876 L912 524 V652 H368 V524 Z"/>
+  <path d="M405 495 H875 L910 524 H370 Z" fill="#89958a" opacity=".38"/>
+  <path d="M388 636 H891" fill="none" stroke="#b3bcb0" stroke-width="4" opacity=".6"/>
+
+  <!-- Forward-facing soft resistive sensor CENTERED at hind body's FRONT edge. -->
+  <g transform="translate(64 0)">
+    <path d="M519 498 V482 Q519 470 530 470 H623 Q634 470 634 482 V498" fill="#90a88b" stroke="#bcceb2" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M533 485 H619" stroke="#d4e0bf" stroke-width="5" stroke-linecap="round"/>
+    <path d="M546 460 L546 438 M572 460 L572 432 M598 460 L598 438" stroke="#a7c19b" stroke-width="4" stroke-linecap="round"/>
+    <path d="M538 446 L546 436 L554 446 M564 440 L572 430 L580 440 M590 446 L598 436 L606 446" fill="none" stroke="#a7c19b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Electronics inside the rear chassis, away from the open center gap. -->
+  <g fill="none" stroke="#dfbb80" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="680" y="542" width="138" height="79" rx="10" fill="#4c584d"/>
+    <path d="M695 561 H719 V577 H740 V562 H761 V601 H782 V582 H801"/>
+    <circle cx="699" cy="604" r="5" fill="#dfbb80" stroke="none"/>
+  </g>
+
+  <!-- Single wheelbarrow-style wheel, centered and mostly recessed into the hind body. -->
+  <g transform="translate(0 -97)">
+    <path d="M604 643 V683 H676 V643" class="muted"/>
+    <rect x="615" y="670" width="50" height="91" rx="23" fill="#37423a" stroke="#b3bcb0" stroke-width="5.5"/>
+    <path d="M638 679 V751" stroke="#829487" stroke-width="4" stroke-linecap="round"/>
+    <path d="M622 700 H657 M622 730 H657" stroke="#829487" stroke-width="3" opacity=".6"/>
+  </g>
+</svg>

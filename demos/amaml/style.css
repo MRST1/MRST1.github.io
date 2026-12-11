@@ -1,0 +1,109 @@
+:root{color-scheme:dark;--bg:#101722;--panel:#192334;--panel2:#202c3e;--line:#344055;--ink:#e7edf6;--muted:#a1aec2;--accent:#80d3e6}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 35% 12%,#1d2b41,var(--bg) 60%);color:var(--ink);font:14px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.shell{max-width:1510px;margin:0 auto;padding:20px 24px}.masthead{display:flex;justify-content:space-between;align-items:end;margin-bottom:18px;gap:16px}.eyebrow{color:#89a1bd;letter-spacing:.16em;font-size:10px;font-weight:800;margin:0 0 5px}h1{font-size:26px;letter-spacing:-.04em;margin:0}h1 span{font-weight:400;color:#a4b7ce}h2{font-size:18px;letter-spacing:-.02em;margin:2px 0}.subhead{display:flex;gap:14px;font-size:12px;color:var(--muted);flex-wrap:wrap}.workspace{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(340px,1fr);gap:16px}.arena-panel,.sidebar,.toolbar{border:1px solid var(--line);background:rgba(25,35,52,.92);border-radius:12px}.arena-panel{min-width:0;display:flex;flex-direction:column;overflow:hidden}.arena-bar,.arena-bottom{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:11px 15px;font-size:11px;letter-spacing:.1em;color:#a7bbd4}.arena-bar{border-bottom:1px solid var(--line)}.arena-bottom{border-top:1px solid var(--line);letter-spacing:0}#arena{width:100%;aspect-ratio:1/1;max-height:680px;background:linear-gradient(140deg,#18263a,#142034);display:block;cursor:crosshair}.sidebar{padding:16px;min-width:0}.side-title{display:flex;justify-content:space-between;align-items:end;gap:6px;margin-bottom:15px}.hint{font-size:11px;color:#95a9c1}.family-cards{display:grid;gap:10px}.family-card{background:var(--panel2);border:1px solid #3b4b63;border-left:4px solid var(--family);border-radius:9px;padding:10px 12px;transition:background .2s}.family-card:hover,.family-card.expanded{background:#27354a}.family-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.family-name{font-size:18px;font-weight:700;color:var(--family)}.family-subtitle{font-size:10px;color:#aebdd0}.diagrams{display:flex;gap:6px}.angle-icon{width:59px;display:flex;flex-direction:column;align-items:center;font-size:10px;color:#aebdd0;white-space:nowrap}.angle-icon svg{height:49px;width:49px}.angle-icon span strong{color:#f0f4fa;font-weight:650}.scenario-list{display:none;border-top:1px solid #47576d;margin-top:10px;padding-top:9px}.family-card:hover .scenario-list,.family-card.expanded .scenario-list{display:block}.scenario{display:flex;justify-content:space-between;align-items:center;padding:5px 0;gap:10px;font-size:11px;border-bottom:1px solid #35445b}.scenario:last-child{border:0}.scenario b{font-weight:600;color:#dce5f2}.side-note{font-size:11px;color:#94a8bd;line-height:1.6;margin:14px 2px 3px}.toolbar{margin-top:14px;padding:13px;display:flex;align-items:center;gap:15px;flex-wrap:wrap}.button-set{display:flex;gap:7px}button,select{background:#2b405b;color:#edf3fb;border:1px solid #49617e;border-radius:7px;padding:9px 13px;cursor:pointer;font-size:13px;font-weight:600}button:hover,select:hover{background:#365271}.scrub-box{flex:1;min-width:150px;display:flex;flex-direction:column;gap:2px}input[type=range]{width:100%;accent-color:#80d3e6;cursor:pointer}#scrubLabel{font-size:10px;color:#9bafc8;text-align:right}.speed-label,.toggle{color:#b9c7d9;font-size:12px;display:flex;gap:7px;align-items:center}.toggle input{accent-color:#80d3e6}.counter{display:flex;gap:10px;align-items:center;border:1px solid #5c5060;background:#342938;border-radius:6px;padding:7px 12px;font-size:11px;letter-spacing:.08em}.counter strong{font-size:18px;color:#f18b8c}.footnote{font-size:10px;color:#7288a5;margin:12px 5px 0}.placeholder{padding:24px;color:#eac38a;line-height:1.65}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:900px){.workspace{grid-template-columns:1fr}.family-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.side-title{align-items:center}}@media(max-width:590px){.shell{padding:12px}.family-cards{grid-template-columns:1fr}.masthead{align-items:start;flex-direction:column}.hint{display:none}.toolbar{gap:11px}.counter{margin-left:auto}.angle-icon{width:55px}}
+
+.visitor-caption{display:flex;align-items:center;gap:5px;margin-top:5px;font-size:11px;color:#d2dff3}
+.visitor-dot{display:inline-block;border:2px solid var(--origin);width:11px;height:11px;border-radius:50%;background:transparent}
+.scenario small{display:block;font-size:10px;color:#a5b6cb;text-align:right;margin-top:2px}
+.scenario-heading{font-size:10px;color:#acc6e6;letter-spacing:.02em;margin-bottom:5px}
+.visitor-update{display:block;color:#94bcdb;margin-top:8px;font-size:10px}
+
+/* Five squad-plane glyphs: 4 host colored, 1 colored by traveler's policy origin. */
+.squad-diagram{display:flex;align-items:center;gap:4px;margin:7px 0 2px;min-height:22px;white-space:nowrap}
+.squad-prefix{font-size:9px;letter-spacing:.07em;color:#9bb0cb;margin-right:3px}
+.squad-plane{color:var(--plane-color);display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;flex:none}
+.squad-plane svg{width:17px;height:17px;fill:currentColor;filter:drop-shadow(0 0 2px color-mix(in srgb, currentColor 28%, transparent))}
+.squad-plus{color:#8297b2;font-size:12px;margin:0 2px}
+.squad-plane.visiting-plane{border:1px solid var(--plane-color);background:color-mix(in srgb, var(--plane-color) 10%, transparent);border-radius:6px;width:25px;height:25px}
+.squad-visitor-label{font-size:10px;color:#c0d0e5;font-weight:700;margin-left:1px}
+@media(max-width:450px){.squad-diagram{gap:2px}.squad-plane{width:18px}.squad-prefix{margin-right:2px}}
+
+/* Portfolio navigation: a same-tab link back to the website home page. */
+.portfolio-return{display:flex;justify-content:flex-end;margin:0 0 8px}
+.portfolio-return a{display:inline-flex;align-items:center;min-height:38px;padding:7px 13px;border:1px solid #49617e;border-radius:999px;background:rgba(32,44,62,.93);color:#dceaf8;font-size:12px;font-weight:650;text-decoration:none;transition:background .15s,border-color .15s}
+.portfolio-return a:hover{background:#365271;border-color:#80d3e6}
+.portfolio-return a:focus-visible{outline:2px solid #80d3e6;outline-offset:3px}
+@media(max-width:590px){.portfolio-return{margin-bottom:10px}}
+
+/* Portfolio design system: charcoal / warm gold, with the same light-mode palette.
+   The eight aircraft-family colors remain distinct to preserve the meaning of the replay. */
+:root {
+  color-scheme: dark;
+  --bg: #272727;
+  --panel: #1c1c1c;
+  --panel2: #262626;
+  --line: #393939;
+  --ink: #f5f5f4;
+  --muted: #b9b9b5;
+  --accent: #e5b878;
+  --accent-soft: #3b3023;
+  --button-hover: #4c3c28;
+  --card-hover: #303030;
+  --arena-bg: #232323;
+  --arena-outline: #78746c;
+  --arena-grid: rgba(245,245,244,.09);
+  --arena-highlight: #f5f5f4;
+  --diagram-ring: #68625a;
+  --diagram-wedge: #e5b878;
+  --diagram-ink: #242424;
+  --counter-bg: #342923;
+  --counter-border: #615044;
+  --counter-color: #f29d96;
+  --shadow: 0 16px 36px #0005;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #efefed;
+  --panel: #ffffff;
+  --panel2: #f6f5f2;
+  --line: #dededb;
+  --ink: #252525;
+  --muted: #60605d;
+  --accent: #94601d;
+  --accent-soft: #f4e5ce;
+  --button-hover: #ead5b2;
+  --card-hover: #f0eee8;
+  --arena-bg: #f6f5f2;
+  --arena-outline: #9a968c;
+  --arena-grid: rgba(37,37,37,.10);
+  --arena-highlight: #252525;
+  --diagram-ring: #d1cec8;
+  --diagram-wedge: #b87a31;
+  --diagram-ink: #ffffff;
+  --counter-bg: #fff0e8;
+  --counter-border: #edccba;
+  --counter-color: #a64036;
+  --shadow: 0 16px 36px #0002;
+}
+html { background:var(--bg); }
+body { background:var(--bg); color:var(--ink); -webkit-font-smoothing:antialiased; }
+.eyebrow { color:var(--accent); }
+h1 span, .hint, .side-note, .footnote, .family-subtitle, .visitor-caption,
+.scenario small, .squad-prefix, .squad-plus, .squad-visitor-label,
+.speed-label, .toggle, #scrubLabel, .scenario-heading, .visitor-update,
+.arena-bar, .arena-bottom, .angle-icon, .scenario, .subhead { color:var(--muted); }
+.angle-icon span strong, .scenario b { color:var(--ink); }
+.arena-panel, .sidebar, .toolbar { border-color:var(--line); background:var(--panel); border-radius:24px; }
+.arena-bar { border-bottom-color:var(--line); }
+.arena-bottom { border-top-color:var(--line); }
+#arena { background:var(--arena-bg); }
+.family-card { border-color:var(--line); border-left-color:var(--family); background:var(--panel2); border-radius:16px; }
+.family-card:hover, .family-card.expanded { background:var(--card-hover); }
+.family-card:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+:root[data-theme="light"] .family-name { color:color-mix(in srgb, var(--family) 62%, #222 38%); }
+.scenario-list, .scenario { border-color:var(--line); }
+.squad-plane.visiting-plane { background:color-mix(in srgb,var(--plane-color) 12%,var(--panel)); }
+.angle-ring { fill:var(--diagram-ring); opacity:.5; }
+.angle-wedge { fill:var(--diagram-wedge); opacity:.95; }
+.angle-cross { stroke:var(--diagram-ink); }
+.angle-dot { fill:var(--diagram-ink); }
+button, select { border:1px solid var(--line); border-radius:12px; background:var(--accent-soft); color:var(--accent); }
+button:hover, select:hover { border-color:var(--accent); background:var(--button-hover); }
+button:focus-visible, select:focus-visible, input:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+input[type=range], .toggle input { accent-color:var(--accent); }
+.counter { background:var(--counter-bg); border-color:var(--counter-border); border-radius:12px; color:var(--muted); }
+.counter strong { color:var(--counter-color); }
+.placeholder { color:var(--accent); }
+.portfolio-return a { border-color:var(--line); background:var(--panel); color:var(--ink); box-shadow:var(--shadow); }
+.portfolio-return a:hover { background:var(--accent-soft); color:var(--accent); border-color:var(--accent); }
+.portfolio-return a:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }

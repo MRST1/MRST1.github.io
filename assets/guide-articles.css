@@ -1,0 +1,37 @@
+
+/* Technical articles use the website's native dark/light color tokens. */
+.article-main{width:min(100%,890px);margin:44px auto 80px}
+.article-kicker{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 10px}
+.article-main h1{font-size:clamp(35px,5.8vw,63px);letter-spacing:-.052em;line-height:1.05;margin:0 0 20px}
+.article-lead{font-size:clamp(17px,2.4vw,22px);color:var(--muted);line-height:1.65;margin:0 0 22px}
+.article-actions{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 40px}
+.article-btn{display:inline-flex;align-items:center;gap:10px;border-radius:16px;padding:12px 17px;color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent);font-size:14px;font-weight:650}
+.article-btn:first-child{background:var(--accent);color:var(--tile)}
+.article-btn:hover{filter:brightness(1.1)}
+.article-body{background:var(--tile);border:1px solid var(--line);border-radius:35px;padding:clamp(23px,5vw,52px)}
+.article-body h2{font-size:clamp(23px,3.2vw,32px);letter-spacing:-.03em;margin:42px 0 18px;line-height:1.2}
+.article-body h2:first-child{margin-top:0}
+.article-body h3{font-size:21px;margin:30px 0 14px}
+.article-body p,.article-body li{color:var(--text);font-size:16px;line-height:1.85;margin:0 0 20px}
+.article-body code{color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:2px 5px}
+.article-body a:not(.article-btn){color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.article-body .section-rule{border:0;border-top:1px solid var(--line);margin:44px 0}
+.article-figure{margin:30px 0 33px;padding:16px;border:1px solid var(--line);background:var(--bg);border-radius:24px}
+.article-figure img{display:block;max-width:100%;height:auto;margin:auto;border-radius:14px}
+.article-figure figcaption{font-size:13px;color:var(--muted);margin-top:12px;line-height:1.6;text-align:center}
+.article-figure--pair .article-image-pair{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:14px}
+.article-figure--pair img{width:100%;max-height:250px;object-fit:contain}
+.article-placeholder{border:1px dashed var(--line);border-radius:22px;min-height:165px;padding:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;color:var(--muted);background:var(--bg);margin:28px 0}
+.article-placeholder .photo-mark{font-size:31px;line-height:1;color:var(--accent)}
+.article-placeholder strong{color:var(--text);font-size:15px}
+.article-placeholder small{font-size:12px;max-width:470px;line-height:1.5}
+.article-note{border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 14px 14px 0;padding:17px 20px;margin:28px 0}
+.article-note p,.article-note li{font-size:14px;line-height:1.7;margin:0}
+.article-code{white-space:pre-wrap;overflow:auto;font-size:13px;line-height:1.65;color:var(--text);border:1px solid var(--line);background:var(--bg);padding:16px;border-radius:14px}
+.article-bottom{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin:28px 0;color:var(--muted);font-size:14px}
+@media(max-width:600px){.article-main{margin-top:26px}.article-body{border-radius:25px}.article-figure--pair .article-image-pair{grid-template-columns:1fr}.article-body p,.article-body li{font-size:15px;line-height:1.75}}
+
+/* Scripter: release button and the author's original introduction. */
+.scripter-downloads{margin-bottom:19px}
+.scripter-introduction{padding:clamp(22px,4vw,34px);border:1px solid var(--line);background:var(--tile);border-radius:24px;margin:0 0 28px}
+.scripter-introduction p{margin:0;color:var(--text);font-size:clamp(16px,2vw,18px);line-height:1.85}
